@@ -15,12 +15,12 @@ For example, a `Notification` and an `EmailNotification` have an inheritance rel
 
 ### Response 1
 
-1. Your response...
-2. Your response...
-3. Your response...
-4. Your response...
-5. Your response...
-6. Your response...
+1. A house has a room(s) so composition.
+2. A bicycle is a Vehicle so inheritance.
+3. A school has a teacher(s) so composition.
+4. A penguin is a bird so inheritance.
+5. An order has an OrderItem(s) so composition.
+6. A checking account is a bank account so Inheritance.
 
 ---
 
@@ -34,9 +34,9 @@ b) In the `Library` class from Problem 2, the `books` and `checkedOut` arrays ar
 
 ### Response 2
 
-a) Your response...
+a) Private properties prevent unexpected happenings when coding. Especially when working in a group where you may not fully know how a system works, private properties can act as developer guard rails that prevent things from mutating outside of where it's intended to. It's essentially a part of coding with purpose: building secure systems and minimizing user edge cases, and developer kinks.
 
-b) Your response...
+b) Well think of it like a watch, the parts exposed (the watch face) are the parts we can use to identify it, whereas the gears stay hidden away inside to prevent ruining the intricate gears that make up its system. Similarly, it's effective to have our public properties be for things like identification or read operations whereas internal or properties that we write to in our system stay inside to protect it and keep it going.
 
 ---
 
@@ -80,12 +80,39 @@ c) Explain why the `withdraw` method in the original code has a logic flaw, and 
 
 ### Response 3
 
-a) Your response...
+a) `Balance` and `transactions` are written to in our system and are major players in the game, that being said those properties should be private. Whereas ownerName is read only, and just for identification so we can leave it out.
 
-b) Your rewritten class...
-
+b) 
 ```js
-// Write your fixed BankAccount class here
+class BankAccount {
+  #balance;
+  #transactions;
+  
+  constructor(ownerName, initialBalance) {
+    this.ownerName = ownerName;
+    this.#balance = initialBalance;
+    this.#transactions = [];
+  }
+
+  deposit(amount) {
+    this.#balance += amount;
+    this.#transactions.push({ type: 'deposit', amount });
+    console.log(`you gave us ${amount} dollars`)
+  }
+
+  withdraw(amount) {
+    if(amount<=this.#balance){
+    this.#balance -= amount;
+    this.#transactions.push({ type: 'withdrawal', amount });
+      console.log(`you stole ${amount} from your account.`)
+    }
+    else{
+      console.log('we are pleased to inform you that you are broke.')
+    }
+  }
+}
 ```
 
 c) Your response...
+
+If the bank wants users to be able to withdraw without having enough money there is no logical error, however if they don't, they are missing some way to guard against this, like a simple condition checking if amount is less or equal to the balance before withdrawing.
